@@ -1,10 +1,34 @@
+/*
+  全域版面
+  1. 手機優先：#root 最寬 --bill-max-width（480px），桌機開會置中成手機框，兩側是頁面背景
+  2. 顏色都用 theme.css 的變數，深色模式切換時自動跟著變
+  3. 字型加上 PingFang TC、Noto Sans TC、微軟正黑體，讓繁體中文在 Mac／Windows 都好看
+*/
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC',
+    'Noto Sans TC', 'Microsoft JhengHei', 'Segoe UI', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: var(--adm-color-text);
+  background: var(--bill-color-page);
+  /* 數字等寬，金額上下對齊 */
+  font-variant-numeric: tabular-nums;
+}
+
+#root {
+  max-width: var(--bill-max-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bill-color-app);
+}
+
+/* 桌機：手機框加陰影 */
+@media (min-width: 481px) {
+  #root {
+    box-shadow: var(--bill-shadow);
+  }
 }
 
 code {
