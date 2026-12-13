@@ -1,0 +1,200 @@
+{
+  "ka": [
+    {
+      "type": "pay",
+      "money": -99,
+      "date": "2022-10-24 10:36:42",
+      "useFor": "drinks",
+      "id": 1
+    },
+    {
+      "type": "pay",
+      "money": -88,
+      "date": "2022-10-24 10:37:51",
+      "useFor": "longdistance",
+      "id": 2
+    },
+    {
+      "type": "income",
+      "money": 100,
+      "date": "2022-10-22 00:00:00",
+      "useFor": "bonus",
+      "id": 3
+    },
+    {
+      "type": "pay",
+      "money": -33,
+      "date": "2022-09-24 16:15:41",
+      "useFor": "dessert",
+      "id": 4
+    },
+    {
+      "type": "income",
+      "money": 12000,
+      "date": "2022-09-05 09:00:00",
+      "useFor": "salary",
+      "id": 5
+    },
+    {
+      "type": "pay",
+      "money": -56,
+      "date": "2022-10-12 12:20:10",
+      "useFor": "food",
+      "id": 6
+    },
+    {
+      "type": "pay",
+      "money": -25,
+      "date": "2022-10-12 19:05:33",
+      "useFor": "taxi",
+      "id": 7
+    },
+    {
+      "type": "pay",
+      "money": -299,
+      "date": "2022-10-15 14:40:00",
+      "useFor": "clothes",
+      "id": 8
+    },
+    {
+      "type": "pay",
+      "money": -120,
+      "date": "2022-10-18 20:10:00",
+      "useFor": "game",
+      "id": 9
+    },
+    {
+      "type": "income",
+      "money": 12000,
+      "date": "2022-10-05 09:00:00",
+      "useFor": "salary",
+      "id": 10
+    },
+    {
+      "type": "income",
+      "money": 800,
+      "date": "2022-10-28 18:00:00",
+      "useFor": "overtimepay",
+      "id": 11
+    },
+    {
+      "type": "pay",
+      "money": -45,
+      "date": "2022-10-30 08:30:00",
+      "useFor": "food",
+      "id": 12
+    },
+    {
+      "type": "pay",
+      "money": -1580,
+      "date": "2022-11-02 21:00:00",
+      "useFor": "travel",
+      "id": 13
+    },
+    {
+      "type": "pay",
+      "money": -68,
+      "date": "2022-11-03 12:10:00",
+      "useFor": "food",
+      "id": 14
+    },
+    {
+      "type": "pay",
+      "money": -15,
+      "date": "2022-11-03 15:20:00",
+      "useFor": "drinks",
+      "id": 15
+    },
+    {
+      "type": "pay",
+      "money": -200,
+      "date": "2022-11-08 19:30:00",
+      "useFor": "bodybuilding",
+      "id": 16
+    },
+    {
+      "type": "pay",
+      "money": -89,
+      "date": "2022-11-10 10:00:00",
+      "useFor": "book",
+      "id": 17
+    },
+    {
+      "type": "income",
+      "money": 12000,
+      "date": "2022-11-05 09:00:00",
+      "useFor": "salary",
+      "id": 18
+    },
+    {
+      "type": "income",
+      "money": 350,
+      "date": "2022-11-15 10:00:00",
+      "useFor": "financial",
+      "id": 19
+    },
+    {
+      "type": "pay",
+      "money": -460,
+      "date": "2022-11-20 16:45:00",
+      "useFor": "homeGoods",
+      "id": 20
+    },
+    {
+      "type": "pay",
+      "money": -38,
+      "date": "2022-11-22 23:10:00",
+      "useFor": "taxi",
+      "id": 21
+    },
+    {
+      "type": "income",
+      "money": 600,
+      "date": "2022-11-26 12:00:00",
+      "useFor": "cashgift",
+      "id": 22
+    },
+    {
+      "type": "pay",
+      "money": -720,
+      "date": "2022-12-01 13:00:00",
+      "useFor": "bag",
+      "id": 23
+    },
+    {
+      "type": "pay",
+      "money": -52,
+      "date": "2022-12-01 18:40:00",
+      "useFor": "food",
+      "id": 24
+    },
+    {
+      "type": "pay",
+      "money": -30,
+      "date": "2022-12-02 09:15:00",
+      "useFor": "audio",
+      "id": 25
+    },
+    {
+      "type": "pay",
+      "money": -100,
+      "date": "2022-12-05 20:00:00",
+      "useFor": "community",
+      "id": 26
+    },
+    {
+      "type": "income",
+      "money": 12000,
+      "date": "2022-12-05 09:00:00",
+      "useFor": "salary",
+      "id": 27
+    },
+    {
+      "type": "income",
+      "money": 2000,
+      "date": "2022-12-31 10:00:00",
+      "useFor": "bonus",
+      "id": 28
+    }
+  ]
+}
