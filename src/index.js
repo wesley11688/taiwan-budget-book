@@ -5,6 +5,8 @@ import { RouterProvider } from 'react-router';
 import router from './router';
 // 導入訂製主題文件
 import './theme.css';
+import { Provider } from 'react-redux';
+import store from './store';
 
 // 深色模式開關：目前先固定淺色（白色背景）
 // 之後要跟著系統切換深色，把 false 改成 true 就好（深色配色已寫在 theme.css）
@@ -25,4 +27,8 @@ darkQuery.addEventListener('change', applyColorScheme);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 // RouterProvider 只看 router 這個 props，包在裡面的子元素不會渲染
-root.render(<RouterProvider router={router} />);
+root.render(
+  <Provider store={store}>
+    <RouterProvider router={router} />
+  </Provider>,
+);
