@@ -1,10 +1,20 @@
 import { NavBar, DatePicker } from 'antd-mobile';
 import './index.scss';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import classNames from 'classnames';
+import { useSelector } from 'react-redux';
+import _ from 'lodash';
+import dayjs from 'dayjs';
 
 const Month = () => {
+  const billList = useSelector((state) => state.billstore.billList);
+  const monthGroup = useMemo(() => {
+    return _.groupBy(billList, (item) => {
+      return dayjs(item.date).format('YYYY-MM');
+    });
+  }, [billList]);
+  console.log(monthGroup);
   const [visible, setVisible] = useState(false);
   const [currentDate, setCurrentDate] = useState(() => {
     return new Date();
