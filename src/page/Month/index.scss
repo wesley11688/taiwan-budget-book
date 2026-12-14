@@ -1,23 +1,22 @@
 // 跟課程不同的地方：
 // 1. 顏色都改用 theme.css 的變數（課程寫死 #191d26、#121826、#f5f5f5）
-// 2. 課程 .header 的背景圖 zqran.gitee.io/images/ka/month-bg.png 已經失效（Gitee Pages 停止服務），改用主色漸層
+// 2. 課程 .header 的背景圖 zqran.gitee.io/images/ka/month-bg.png 已經失效（Gitee Pages 停止服務），
+//    改成北歐簡約的白色圓角卡片 + 淡陰影
 // 3. 課程 .content 寫死 height: 573px，這裡改成扣掉 NavBar 高度（45px），跟著畫面高度變
+// 4. .header 改成 .content > .header：單日帳單（DayBill）裡也有 .header、.date，
+//    寫 .monthlyBill .header 會連子元件一起套到
+// 5. 統計區用 grid 排版：結餘放大放在第一排，支出、收入放第二排
+//    （JSX 裡的順序還是 支出、收入、結餘，靠 grid-area 決定位置）
 .monthlyBill {
   height: 100%;
-  background: linear-gradient(
-      180deg,
-      var(--adm-color-background),
-      var(--bill-color-app) 100%
-    )
-    no-repeat;
-  background-size: 100% 240px;
   background-color: var(--bill-color-app);
   color: var(--adm-color-text);
 
   .nav {
-    --adm-font-size-10: 16px;
+    --adm-font-size-10: 18px;
     color: var(--adm-color-text);
     background-color: transparent;
+    font-weight: 600;
     .adm-nav-bar-back-arrow {
       font-size: 20px;
     }
@@ -25,7 +24,7 @@
 
   .content {
     height: calc(100% - 45px);
-    padding: 0 10px;
+    padding: 8px 16px 0;
     overflow-y: scroll;
     // 隱藏捲軸
     scrollbar-width: none;
@@ -38,62 +37,94 @@
     }
   }
 
-  .header {
-    height: 135px;
-    padding: 20px 20px 0 18.5px;
-    margin-bottom: 10px;
+  // 頂部統計卡：白色圓角卡片 + 淡陰影
+  .content > .header {
+    padding: 22px 22px 20px;
+    margin-bottom: 16px;
     border-radius: var(--adm-radius-l);
-    background: linear-gradient(
-      135deg,
-      var(--bill-color-primary-light),
-      var(--adm-color-box)
-    );
+    background: var(--bill-color-card);
+    box-shadow: var(--bill-shadow-card);
 
     .date {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      margin-bottom: 25px;
-      font-size: 16px;
+      margin-bottom: 16px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
 
-      // 用邊框畫出來的小箭頭：預設朝下，加上 expand 朝上
+      // 用邊框畫出來的小箭頭（主色橙）：預設朝下，加上 expand 朝上
       .arrow {
         display: inline-block;
         width: 7px;
         height: 7px;
-        margin-top: -3px;
-        margin-left: 9px;
-        border-top: 2px solid var(--adm-color-text);
-        border-left: 2px solid var(--adm-color-text);
+        margin-top: -4px;
+        margin-left: 10px;
+        border-top: 2px solid var(--adm-color-primary);
+        border-left: 2px solid var(--adm-color-primary);
         transform: rotate(225deg);
         transform-origin: center;
         transition: all 0.3s;
       }
       .arrow.expand {
-        transform: translate(0, 2px) rotate(45deg);
+        transform: translate(0, 3px) rotate(45deg);
       }
     }
   }
 
   .twoLineOverview {
-    display: flex;
-    justify-content: space-between;
-    width: 250px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'balance balance'
+      'pay income';
 
     .item {
       display: flex;
       flex-direction: column;
 
       .money {
-        height: 24px;
-        line-height: 24px;
-        margin-bottom: 5px;
-        font-size: 18px;
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.3;
       }
       .type {
-        height: 14px;
-        line-height: 14px;
-        font-size: 12px;
+        margin-top: 2px;
+        font-size: 13px;
         color: var(--adm-color-text-secondary);
+      }
+    }
+
+    // 結餘：大號粗體數字，標籤放在數字上面
+    .balance {
+      grid-area: balance;
+      flex-direction: column-reverse;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--bill-color-line);
+
+      .money {
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .type {
+        margin: 0 0 4px;
+      }
+    }
+
+    .pay {
+      grid-area: pay;
+      .money {
+        color: var(--bill-color-expense);
+      }
+    }
+
+    .income {
+      grid-area: income;
+      .money {
+        color: var(--bill-color-income);
       }
     }
   }
