@@ -1,0 +1,157 @@
+// 記一筆頁面樣式
+// 跟課程不同的地方：
+// 1. 課程是淺綠底（#daf2e1）+ 綠字，這裡改成北歐簡約：淺灰白底 + 白卡片，選中用主色橙
+// 2. 顏色都用 theme.css 的變數，不寫死
+// 3. 課程 .kaTypeList 寫死 height: 490px，這裡改成 flex: 1 填滿剩下的高度
+.keepAccounts {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bill-color-app);
+  color: var(--adm-color-text);
+
+  .nav {
+    --adm-font-size-10: 18px;
+    color: var(--adm-color-text);
+    background-color: transparent;
+    font-weight: 600;
+    .adm-nav-bar-back-arrow {
+      font-size: 20px;
+    }
+  }
+
+  .header {
+    .kaType {
+      padding: 9px 0;
+      text-align: center;
+      .adm-button {
+        --adm-font-size-9: 14px;
+        min-width: 72px;
+        &:first-child {
+          margin-right: 10px;
+        }
+      }
+      // 選中的支出／收入：主色橙
+      .selected {
+        --background-color: var(--adm-color-primary);
+        --border-color: var(--adm-color-primary);
+        --text-color: #fff;
+      }
+    }
+
+    .kaFormWrapper {
+      padding: 10px 16px 20px;
+      .kaForm {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px 12px 12px;
+        border-radius: var(--adm-radius-l);
+        background-color: var(--bill-color-card);
+        box-shadow: var(--bill-shadow-card);
+
+        .date {
+          display: flex;
+          align-items: center;
+          height: 30px;
+          padding: 5px 8px;
+          border-radius: 6px;
+          font-size: 13px;
+          color: var(--bill-color-primary-text);
+          background-color: var(--bill-color-primary-light);
+          cursor: pointer;
+          .icon {
+            margin-right: 6px;
+            width: 17px;
+            height: 16px;
+          }
+        }
+
+        .kaInput {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          .input {
+            flex: 1;
+            margin-right: 10px;
+            --text-align: right;
+            --font-size: 26px;
+            --color: var(--adm-color-text);
+            --placeholder-color: var(--adm-color-weak);
+            font-weight: 700;
+          }
+          .iconYuan {
+            font-size: 20px;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+  }
+
+  .kaTypeList {
+    flex: 1;
+    padding: 20px 11px 90px;
+    overflow-y: scroll;
+    background: var(--bill-color-card);
+    border-radius: 20px 20px 0 0;
+    // 隱藏捲軸
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .kaType {
+      margin-bottom: 25px;
+      .title {
+        padding-left: 5px;
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: var(--adm-color-text-secondary);
+      }
+      .list {
+        display: flex;
+        flex-wrap: wrap;
+        .item {
+          width: 68px;
+          padding: 9px 0;
+          margin-right: 7px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          border: 1px solid transparent;
+          border-radius: 8px;
+          font-size: 13px;
+          cursor: pointer;
+          .icon {
+            height: 25px;
+            margin-bottom: 5px;
+          }
+        }
+        // 選中的分類：主色淺底 + 主色邊框
+        .item.selected {
+          border-color: var(--adm-color-primary);
+          background: var(--bill-color-primary-light);
+        }
+      }
+    }
+  }
+
+  .btns {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: var(--bill-max-width);
+    text-align: center;
+    .btn {
+      width: 200px;
+      --border-width: 0;
+    }
+    .btn.save {
+      --background-color: var(--adm-color-primary);
+      --text-color: #fff;
+      font-weight: 600;
+    }
+  }
+}

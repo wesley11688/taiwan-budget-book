@@ -3,6 +3,7 @@ import './index.scss';
 import { useMemo } from 'react';
 import { billTypeToName } from '@/constants';
 import { useState } from 'react';
+import Icon from '@/components/Icon';
 
 // 月度帳單裡「單日」的帳單卡片：上面是當天統計，下面是當天的帳單列表
 const DailyBill = ({ date, billList }) => {
@@ -63,6 +64,7 @@ const DailyBill = ({ date, billList }) => {
         {billList.map((item) => {
           return (
             <div className="bill" key={item.id}>
+              <Icon type={item.useFor} />
               <div className="detail">
                 <div className="billType">{billTypeToName[item.useFor]}</div>
               </div>
