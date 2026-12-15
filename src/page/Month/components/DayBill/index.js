@@ -1,8 +1,9 @@
 import classNames from 'classnames';
 import './index.scss';
 import { useMemo } from 'react';
+import { billTypeToName } from '@/constants';
 
-// 月度帳單裡「單日」的帳單卡片（目前是模板，資料先寫死）
+// 月度帳單裡「單日」的帳單卡片：上面是當天統計，下面是當天的帳單列表
 const DailyBill = ({ date, billList }) => {
   const dayResult = useMemo(() => {
     // 支出
@@ -46,6 +47,21 @@ const DailyBill = ({ date, billList }) => {
             <span className="type">結餘</span>
           </div>
         </div>
+      </div>
+      {/* 單日列表 */}
+      <div className="billList">
+        {billList.map((item) => {
+          return (
+            <div className="bill" key={item.id}>
+              <div className="detail">
+                <div className="billType">{billTypeToName[item.useFor]}</div>
+              </div>
+              <div className={classNames('money', item.type)}>
+                {item.money.toFixed(2)}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

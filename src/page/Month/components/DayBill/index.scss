@@ -82,3 +82,39 @@
     }
   }
 }
+
+// 單日列表（課程顏色寫死：支出 #ff917b、收入 #4f827c，這裡改用主題變數）
+.dailyBill .billList {
+  padding: 4px 18px 14px;
+  border-top: 1px solid var(--bill-color-line);
+
+  .bill {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 48px;
+    border-bottom: 1px solid var(--bill-color-line);
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .detail {
+      flex: 1;
+      .billType {
+        font-size: 16px;
+        color: var(--adm-color-text);
+      }
+    }
+
+    .money {
+      font-size: 17px;
+      font-weight: 600;
+      &.pay {
+        color: var(--bill-color-expense);
+      }
+      &.income {
+        color: var(--bill-color-income);
+      }
+    }
+  }
+}
