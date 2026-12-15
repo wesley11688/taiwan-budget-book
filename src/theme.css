@@ -1,71 +1,81 @@
 /*
-  台灣小資記帳：北歐簡約主題
+  台灣小資記帳：黑鈦金屬主題（2026-12-16 由北歐簡約改成黑鈦深色）
   1. antd-mobile 的顏色都是 CSS 變數（--adm-color-xxx），改變數就能整套換色
-  2. :root:root 寫兩次是為了提高權重，蓋過 antd-mobile 用 :root 定義的預設值
-  3. 北歐簡約：淺灰白背景 + 純白卡片 + 炭黑文字，愛馬仕橙 #F37021 只用在選中的 Tab、按鈕、月份箭頭
-  4. 收支顏色：支出用炭黑（跟主文字同色，靠負號區分）、收入用森林綠
-     （台灣股市是紅漲綠跌，記帳沒有統一慣例，所以支出不用紅色，避開紅綠對比）
-  5. 危險色（刪除）用偏紅的 #E5484D，跟橘色主色分得出來
-  6. 字型用系統無襯線字（index.css），不載入網路字型
-  7. 自己的變數用 --bill- 開頭，跟 antd-mobile 的 --adm- 分開
+  2. :root:root 寫兩次是為了提高權重，蓋過 antd-mobile 用 :root、
+     html[data-prefers-color-scheme='dark'] 定義的預設值
+  3. 黑鈦：深槍灰拉絲底 + 金屬漸層卡片，卡片邊緣「上亮下暗」模擬金屬倒角
+  4. 主色用鉻銀（選中的 Tab、按鈕），不用彩色；只有收入用綠色區分
+  5. 支出用亮銀白（跟主文字同色，靠負號區分）
+  6. 固定深色：src/index.js 在 <html> 加上 data-prefers-color-scheme="dark"，
+     讓 antd-mobile 內建元件（DatePicker 彈窗等）也是深色
+  7. 自己的變數用 --bill- 開頭；金屬漸層用 --bill-metal- 開頭
+     （漸層只能放在 background，不能放 background-color 或 color）
 */
 
-/* 淺色（預設） */
 :root:root {
   /* antd-mobile 主色 */
-  --adm-color-primary: #f37021;
-  --adm-color-success: #2e7d5b;
-  --adm-color-warning: #f5a524;
-  --adm-color-danger: #e5484d;
-  --adm-color-text: #222222;
-  --adm-color-text-secondary: #767676;
-  --adm-color-weak: #9a9a9a;
-  --adm-color-border: #ebebe8;
-  --adm-color-box: #f7f7f5;
-  --adm-color-background: #ffffff;
+  --adm-color-primary: #d4d8de; /* 鉻銀：TabBar 選中、連結 */
+  --adm-color-success: #5fbf8e;
+  --adm-color-warning: #e8b04a;
+  --adm-color-danger: #ff6369;
+  --adm-color-text: #eceef1;
+  --adm-color-text-secondary: #a1a6ae;
+  --adm-color-weak: #6f747c;
+  --adm-color-light: #4a4e55;
+  --adm-color-border: #2e3136;
+  --adm-color-box: #1c1e22;
+  --adm-color-background: #1d1f23;
+  --adm-color-white: #1d1f23;
+  --adm-color-text-light-solid: #15171a; /* 主色按鈕上的文字：深色 */
   --adm-radius-m: 12px;
   --adm-radius-l: 16px;
 
   /* 自訂變數 */
-  --bill-color-primary-light: #fdebdf; /* 主色淺底：標籤背景 */
-  --bill-color-primary-text: #b4500f; /* 淺底上的主色文字（對比足夠） */
-  --bill-color-expense: #222222; /* 支出金額：炭黑 */
-  --bill-color-income: #2e7d5b; /* 收入金額：森林綠 */
-  --bill-color-page: #ecece8; /* 手機框外面的背景（桌機才看得到） */
-  --bill-color-app: #f7f7f5; /* App 本身的背景：淺灰白，讓白卡片浮出來 */
-  --bill-color-card: #ffffff; /* 卡片：純白 */
-  --bill-color-line: #ebebe8; /* 分隔線：淺灰 */
-  --bill-shadow: 0 8px 32px rgba(0, 0, 0, 0.08); /* 桌機手機框的陰影 */
-  --bill-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05); /* 卡片的淡陰影 */
+  --bill-color-primary-light: #2b2e33; /* 主色淺底：標籤背景 */
+  --bill-color-primary-text: #d4d8de; /* 淺底上的主色文字 */
+  --bill-color-expense: #eceef1; /* 支出金額：亮銀白 */
+  --bill-color-income: #5fbf8e; /* 收入金額：綠 */
+  --bill-color-page: #0b0c0e; /* 手機框外面的背景（桌機才看得到） */
+  --bill-color-app: #141518; /* App 底色（純色，給不能用漸層的地方） */
+  --bill-color-card: #202226; /* 卡片底色（純色） */
+  --bill-color-line: rgba(255, 255, 255, 0.07); /* 分隔線 */
+  --bill-shadow: 0 8px 40px rgba(0, 0, 0, 0.6); /* 桌機手機框的陰影 */
+  /* 卡片：上緣亮線 + 下緣暗線（金屬倒角）+ 外陰影 */
+  --bill-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 6px 20px rgba(0, 0, 0, 0.45);
   --bill-max-width: 480px; /* 手機寬度上限 */
-}
 
-/*
-  深色模式
-  antd-mobile 的深色變數寫在 html[data-prefers-color-scheme='dark']，
-  要由 JS 在 <html> 加上這個屬性（寫在 src/index.js）；
-  後面多加 :root 是為了權重比上面的 :root:root 高
-*/
-html[data-prefers-color-scheme='dark']:root {
-  --adm-color-primary: #ff8a3d;
-  --adm-color-success: #4fb286;
-  --adm-color-warning: #ffc046;
-  --adm-color-danger: #ff6369;
-  --adm-color-text: #f2f2f0;
-  --adm-color-text-secondary: #b0b0ac;
-  --adm-color-weak: #85857f;
-  --adm-color-border: #3a3a38;
-  --adm-color-box: #252524;
-  --adm-color-background: #2c2c2a;
-
-  --bill-color-primary-light: #5a3420;
-  --bill-color-primary-text: #ffc2a6;
-  --bill-color-expense: #f2f2f0;
-  --bill-color-income: #4fb286;
-  --bill-color-page: #161615;
-  --bill-color-app: #1e1e1d;
-  --bill-color-card: #2c2c2a;
-  --bill-color-line: #3a3a38;
-  --bill-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --bill-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+  /* 金屬漸層 */
+  /* App 背景：直向的細拉絲紋路疊在槍灰漸層上 */
+  --bill-metal-app: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.014) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(180deg, #1c1e22 0%, #121316 100%);
+  /* 卡片：斜向打光的黑鈦面 */
+  --bill-metal-surface: linear-gradient(
+    150deg,
+    #2c2f35 0%,
+    #1f2125 45%,
+    #191b1e 70%,
+    #25282d 100%
+  );
+  /* 鉻銀：選中按鈕、儲存按鈕（中間一條硬邊模擬鏡面反光） */
+  --bill-metal-chrome: linear-gradient(
+    180deg,
+    #f6f7f9 0%,
+    #c9cdd3 48%,
+    #9da3ab 52%,
+    #dfe2e6 100%
+  );
+  --bill-metal-chrome-text: #15171a; /* 鉻銀上的文字 */
+  /* 大數字的拉絲銀文字（配合 background-clip: text） */
+  --bill-metal-text: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #d6d9de 45%,
+    #9ea4ac 55%,
+    #e4e7ea 100%
+  );
 }

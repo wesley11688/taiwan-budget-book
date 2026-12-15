@@ -1,13 +1,15 @@
 // 記一筆頁面樣式
 // 跟課程不同的地方：
-// 1. 課程是淺綠底（#daf2e1）+ 綠字，這裡改成北歐簡約：淺灰白底 + 白卡片，選中用主色橙
+// 1. 課程是淺綠底（#daf2e1）+ 綠字，這裡改成黑鈦：拉絲槍灰底 + 金屬卡片，選中用鉻銀
 // 2. 顏色都用 theme.css 的變數，不寫死
 // 3. 課程 .kaTypeList 寫死 height: 490px，這裡改成 flex: 1 填滿剩下的高度
+// 4. antd-mobile 的 Button 用 --background-color 只能放純色，
+//    鉻銀漸層要直接寫 background 蓋過去
 .keepAccounts {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background-color: var(--bill-color-app);
+  background: var(--bill-metal-app);
   color: var(--adm-color-text);
 
   .nav {
@@ -26,16 +28,21 @@
       text-align: center;
       .adm-button {
         --adm-font-size-9: 14px;
+        --border-color: rgba(255, 255, 255, 0.08);
+        --text-color: var(--adm-color-text-secondary);
         min-width: 72px;
+        background: var(--bill-metal-surface);
+        box-shadow: var(--bill-shadow-card);
         &:first-child {
           margin-right: 10px;
         }
       }
-      // 選中的支出／收入：主色橙
-      .selected {
-        --background-color: var(--adm-color-primary);
-        --border-color: var(--adm-color-primary);
-        --text-color: #fff;
+      // 選中的支出／收入：鉻銀
+      .adm-button.selected {
+        --border-color: transparent;
+        --text-color: var(--bill-metal-chrome-text);
+        background: var(--bill-metal-chrome);
+        font-weight: 600;
       }
     }
 
@@ -46,7 +53,7 @@
         align-items: center;
         padding: 12px 15px 12px 12px;
         border-radius: var(--adm-radius-l);
-        background-color: var(--bill-color-card);
+        background: var(--bill-metal-surface);
         box-shadow: var(--bill-shadow-card);
 
         .date {
@@ -58,6 +65,7 @@
           font-size: 13px;
           color: var(--bill-color-primary-text);
           background-color: var(--bill-color-primary-light);
+          box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5); // 凹進去的金屬槽
           cursor: pointer;
           .icon {
             margin-right: 6px;
@@ -92,8 +100,9 @@
     flex: 1;
     padding: 20px 11px 90px;
     overflow-y: scroll;
-    background: var(--bill-color-card);
+    background: var(--bill-metal-surface);
     border-radius: 20px 20px 0 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     // 隱藏捲軸
     scrollbar-width: none;
     &::-webkit-scrollbar {
@@ -127,10 +136,11 @@
             margin-bottom: 5px;
           }
         }
-        // 選中的分類：主色淺底 + 主色邊框
+        // 選中的分類：鉻銀邊框 + 凸起的金屬面
         .item.selected {
           border-color: var(--adm-color-primary);
           background: var(--bill-color-primary-light);
+          box-shadow: var(--bill-shadow-card);
         }
       }
     }
@@ -148,10 +158,14 @@
       width: 200px;
       --border-width: 0;
     }
+    // 儲存：鉻銀按鈕 + 外陰影，像金屬按鍵
     .btn.save {
-      --background-color: var(--adm-color-primary);
-      --text-color: #fff;
-      font-weight: 600;
+      --text-color: var(--bill-metal-chrome-text);
+      background: var(--bill-metal-chrome);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 6px 18px rgba(0, 0, 0, 0.55);
+      font-weight: 700;
+      letter-spacing: 0.1em;
     }
   }
 }

@@ -1,7 +1,7 @@
 // 跟課程不同的地方：
 // 1. 顏色都改用 theme.css 的變數（課程寫死 #191d26、#121826、#f5f5f5）
 // 2. 課程 .header 的背景圖 zqran.gitee.io/images/ka/month-bg.png 已經失效（Gitee Pages 停止服務），
-//    改成北歐簡約的白色圓角卡片 + 淡陰影
+//    改成黑鈦金屬卡片（漸層面 + 上亮下暗的倒角邊）
 // 3. 課程 .content 寫死 height: 573px，這裡改成扣掉 NavBar 高度（45px），跟著畫面高度變
 // 4. .header 改成 .content > .header：單日帳單（DayBill）裡也有 .header、.date，
 //    寫 .monthlyBill .header 會連子元件一起套到
@@ -9,7 +9,7 @@
 //    （JSX 裡的順序還是 支出、收入、結餘，靠 grid-area 決定位置）
 .monthlyBill {
   height: 100%;
-  background-color: var(--bill-color-app);
+  background: var(--bill-metal-app);
   color: var(--adm-color-text);
 
   .nav {
@@ -37,12 +37,12 @@
     }
   }
 
-  // 頂部統計卡：白色圓角卡片 + 淡陰影
+  // 頂部統計卡：黑鈦金屬卡片
   .content > .header {
     padding: 22px 22px 20px;
     margin-bottom: 16px;
     border-radius: var(--adm-radius-l);
-    background: var(--bill-color-card);
+    background: var(--bill-metal-surface);
     box-shadow: var(--bill-shadow-card);
 
     .date {
@@ -53,7 +53,7 @@
       font-weight: 600;
       cursor: pointer;
 
-      // 用邊框畫出來的小箭頭（主色橙）：預設朝下，加上 expand 朝上
+      // 用邊框畫出來的小箭頭（主色鉻銀）：預設朝下，加上 expand 朝上
       .arrow {
         display: inline-block;
         width: 7px;
@@ -103,11 +103,17 @@
       margin-bottom: 16px;
       border-bottom: 1px solid var(--bill-color-line);
 
+      // 拉絲銀文字：漸層當背景，再用 background-clip 裁成文字形狀
       .money {
+        align-self: flex-start;
         font-size: 46px;
         font-weight: 700;
         line-height: 1.1;
         letter-spacing: -0.02em;
+        background: var(--bill-metal-text);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
       .type {
         margin: 0 0 4px;

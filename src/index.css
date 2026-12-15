@@ -1,7 +1,7 @@
 /*
   全域版面
   1. 手機優先：#root 最寬 --bill-max-width（480px），桌機開會置中成手機框，兩側是頁面背景
-  2. 顏色都用 theme.css 的變數，深色模式切換時自動跟著變
+  2. 顏色都用 theme.css 的變數；#root 背景是黑鈦拉絲漸層
   3. 字型加上 PingFang TC、Noto Sans TC、微軟正黑體，讓繁體中文在 Mac／Windows 都好看
 */
 body {
@@ -21,7 +21,7 @@ body {
   max-width: var(--bill-max-width);
   min-height: 100vh;
   margin: 0 auto;
-  background: var(--bill-color-app);
+  background: var(--bill-metal-app);
 }
 
 /* 桌機：手機框加陰影 */

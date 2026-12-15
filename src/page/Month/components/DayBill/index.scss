@@ -1,10 +1,10 @@
 // 跟課程不同：顏色改用 theme.css 的變數
-// 課程支出用紅色 #e56a77、收入用綠色 #4f827c；這裡照北歐簡約主題：支出炭黑、收入森林綠
-// 北歐簡約：白色圓角卡片、不加框線，只用很淡的陰影
+// 課程支出用紅色 #e56a77、收入用綠色 #4f827c；這裡照黑鈦主題：支出亮銀白、收入綠
+// 黑鈦：金屬漸層卡片 + 上亮下暗的倒角邊（--bill-shadow-card）
 .dailyBill {
   margin-bottom: 12px;
   border-radius: var(--adm-radius-m);
-  background: var(--bill-color-card);
+  background: var(--bill-metal-surface);
   box-shadow: var(--bill-shadow-card);
 
   .header {

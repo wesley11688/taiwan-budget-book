@@ -18,8 +18,10 @@
     right: 0;
     max-width: var(--bill-max-width);
     margin: 0 auto;
-    background-color: var(--bill-color-card);
-    border-top: 1px solid var(--bill-color-line);
+    // 黑鈦：TabBar 用金屬面，上緣一條亮線像金屬邊框
+    background: var(--bill-metal-surface);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.4);
 
     .adm-tab-bar-item-title {
       font-size: 12px;
