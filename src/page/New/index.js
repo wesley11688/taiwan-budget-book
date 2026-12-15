@@ -35,14 +35,19 @@ const New = () => {
       // 支出存負數、收入存正數；money 是字串，前面加 - 或 + 會轉成數字
       money: billType === 'pay' ? -money : +money,
       // 跟 data.json 現有資料同格式，例如 2026-10-24 10:36:42
-      date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+      date: date,
       useFor: useFor,
     };
     console.log(data);
     dispatch(addBillList(data));
   };
   const [dateVisible, setDateVisible] = useState(false);
+  const [date, setDate] = useState('');
 
+  const dateConfirm = (value) => {
+    setDate(value);
+    console.log(date);
+  };
   return (
     <div className="keepAccounts">
       <NavBar className="nav" onBack={() => navigate(-1)}>
@@ -73,23 +78,24 @@ const New = () => {
 
         <div className="kaFormWrapper">
           <div className="kaForm">
-            <div className="date">
+            {/* onClick 綁在整個標籤上：點圖示、文字、留白都能打開（只綁在文字上，可以點的範圍太小） */}
+            <div className="date" onClick={() => setDateVisible(true)}>
               <Icon type="calendar" className="icon" />
-              <span
-                className="text"
-                onClick={() => setDateVisible(!dateVisible)}
-              >
-                {'今天'}
-              </span>
-              <DatePicker
-                visible={dateVisible}
-                // 受控的 DatePicker 不會自己關：取消、確定、點遮罩都會觸發 onClose，要自己改回 false
-                onClose={() => setDateVisible(false)}
-                className="kaDate"
-                title="記帳日期"
-                max={new Date()}
-              />
+              <span className="text">{'今天'}</span>
             </div>
+            {/*
+              DatePicker 放在 .date 外面：它雖然用 portal 畫到 body，
+              React 事件還是會沿著元件樹冒泡，放在裡面的話按「取消」會冒泡到上面的 onClick 又打開
+            */}
+            <DatePicker
+              visible={dateVisible}
+              // 受控的 DatePicker 不會自己關：取消、確定、點遮罩都會觸發 onClose，要自己改回 false
+              onClose={() => setDateVisible(false)}
+              className="kaDate"
+              title="記帳日期"
+              max={new Date()}
+              onConfirm={dateConfirm}
+            />
             <div className="kaInput">
               <Input
                 className="input"
