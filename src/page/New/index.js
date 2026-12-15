@@ -9,9 +9,40 @@ import './index.scss';
 import classNames from 'classnames';
 import { billListData } from '@/constants';
 import { useNavigate } from 'react-router';
+import { useState } from 'react';
+import dayjs from 'dayjs';
+import { addBillList } from '@/store/module/billstore';
+import { useDispatch } from 'react-redux';
 
 const New = () => {
   const navigate = useNavigate();
+  // Hook 只能寫在元件裡面的最上層，不能放在元件外面
+  const dispatch = useDispatch();
+  // 控制帳單類型：pay 支出、income 收入（二選一，存「選了哪一個」，不用 true／false）
+  const [billType, setBillType] = useState('pay');
+  // 收集金額（受控元件）：antd-mobile 的 Input onChange 直接給字串，不是 event
+  // 課程初始值是 0，輸入框會顯示「0」，打字變成「05」；改成空字串才會顯示 placeholder
+  const [money, setMoney] = useState('');
+  const moneyChange = (value) => {
+    setMoney(value);
+  };
+  // 收集帳單分類（例如 food、salary）
+  const [useFor, setUseFor] = useState('');
+  // 保存帳單
+  const saveBill = () => {
+    const data = {
+      type: billType,
+      // 支出存負數、收入存正數；money 是字串，前面加 - 或 + 會轉成數字
+      money: billType === 'pay' ? -money : +money,
+      // 跟 data.json 現有資料同格式，例如 2026-10-24 10:36:42
+      date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+      useFor: useFor,
+    };
+    console.log(data);
+    dispatch(addBillList(data));
+  };
+  const [dateVisible, setDateVisible] = useState(false);
+
   return (
     <div className="keepAccounts">
       <NavBar className="nav" onBack={() => navigate(-1)}>
@@ -20,10 +51,22 @@ const New = () => {
 
       <div className="header">
         <div className="kaType">
-          <Button shape="rounded" className={classNames('selected')}>
+          <Button
+            shape="rounded"
+            className={classNames(billType === 'pay' && 'selected')}
+            onClick={() => {
+              setBillType('pay');
+            }}
+          >
             支出
           </Button>
-          <Button className={classNames('')} shape="rounded">
+          <Button
+            className={classNames(billType === 'income' && 'selected')}
+            onClick={() => {
+              setBillType('income');
+            }}
+            shape="rounded"
+          >
             收入
           </Button>
         </div>
@@ -32,15 +75,29 @@ const New = () => {
           <div className="kaForm">
             <div className="date">
               <Icon type="calendar" className="icon" />
-              <span className="text">{'今天'}</span>
+              <span
+                className="text"
+                onClick={() => setDateVisible(!dateVisible)}
+              >
+                {'今天'}
+              </span>
               <DatePicker
+                visible={dateVisible}
+                // 受控的 DatePicker 不會自己關：取消、確定、點遮罩都會觸發 onClose，要自己改回 false
+                onClose={() => setDateVisible(false)}
                 className="kaDate"
                 title="記帳日期"
                 max={new Date()}
               />
             </div>
             <div className="kaInput">
-              <Input className="input" placeholder="0.00" type="number" />
+              <Input
+                className="input"
+                placeholder="0.00"
+                type="number"
+                value={money}
+                onChange={moneyChange}
+              />
               <span className="iconYuan">$</span>
             </div>
           </div>
@@ -48,14 +105,24 @@ const New = () => {
       </div>
 
       <div className="kaTypeList">
-        {billListData['pay'].map((item) => {
+        {/* 分類列表跟著帳單類型切換：billListData 的 key 剛好是 pay、income */}
+        {billListData[billType].map((item) => {
           return (
             <div className="kaType" key={item.type}>
               <div className="title">{item.name}</div>
               <div className="list">
                 {item.list.map((item) => {
                   return (
-                    <div className={classNames('item', '')} key={item.type}>
+                    <div
+                      onClick={() => {
+                        setUseFor(item.type);
+                      }}
+                      className={classNames(
+                        'item',
+                        useFor === item.type ? 'selected' : '',
+                      )}
+                      key={item.type}
+                    >
                       <div className="icon">
                         <Icon type={item.type} />
                       </div>
@@ -70,7 +137,9 @@ const New = () => {
       </div>
 
       <div className="btns">
-        <Button className="btn save">儲 存</Button>
+        <Button className="btn save" onClick={saveBill}>
+          儲 存
+        </Button>
       </div>
     </div>
   );
