@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/taiwan-budget-book/static/css/main.b5254c27.css",
+    "main.js": "/taiwan-budget-book/static/js/main.d6e070ac.js",
+    "index.html": "/taiwan-budget-book/index.html",
+    "main.b5254c27.css.map": "/taiwan-budget-book/static/css/main.b5254c27.css.map",
+    "main.d6e070ac.js.map": "/taiwan-budget-book/static/js/main.d6e070ac.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b5254c27.css",
+    "static/js/main.d6e070ac.js"
+  ]
+}
