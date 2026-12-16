@@ -1,0 +1,319 @@
+// 年度帳單樣式：跟月度帳單同一套黑鈦金屬風格（顏色一律用 theme.css 的變數）
+// 1. 最外層用 .yearlyBill 包住，避免跟月度帳單的 .header、.date 互相影響
+// 2. 卡片：金屬漸層面 + 上亮下暗的倒角邊（--bill-shadow-card）
+// 3. 長條圖、進度條用純 CSS：外框固定高度／寬度，裡面的長條用百分比
+.yearlyBill {
+  height: 100%;
+  background: var(--bill-metal-app);
+  color: var(--adm-color-text);
+
+  .nav {
+    --adm-font-size-10: 18px;
+    color: var(--adm-color-text);
+    background-color: transparent;
+    font-weight: 600;
+  }
+
+  .content {
+    height: calc(100% - 45px);
+    padding: 8px 16px 16px;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  // 頂部統計卡
+  .content > .header {
+    padding: 22px 22px 20px;
+    margin-bottom: 16px;
+    border-radius: var(--adm-radius-l);
+    background: var(--bill-metal-surface);
+    box-shadow: var(--bill-shadow-card);
+
+    .date {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+
+      .arrow {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-top: -4px;
+        margin-left: 10px;
+        border-top: 2px solid var(--adm-color-primary);
+        border-left: 2px solid var(--adm-color-primary);
+        transform: rotate(225deg);
+        transition: all 0.3s;
+      }
+      .arrow.expand {
+        transform: translate(0, 3px) rotate(45deg);
+      }
+    }
+  }
+
+  // 結餘放大放第一排，支出、收入放第二排
+  .overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'balance balance'
+      'pay income';
+
+    .item {
+      display: flex;
+      flex-direction: column;
+      .money {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .type {
+        margin-top: 2px;
+        font-size: 13px;
+        color: var(--adm-color-text-secondary);
+      }
+    }
+
+    .balance {
+      grid-area: balance;
+      flex-direction: column-reverse;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--bill-color-line);
+      // 拉絲銀文字
+      .money {
+        align-self: flex-start;
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        background: var(--bill-metal-text);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .type {
+        margin: 0 0 4px;
+      }
+    }
+    .pay {
+      grid-area: pay;
+      .money {
+        color: var(--bill-color-expense);
+      }
+    }
+    .income {
+      grid-area: income;
+      .money {
+        color: var(--bill-color-income);
+      }
+    }
+  }
+
+  // 一般卡片
+  .card {
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    border-radius: var(--adm-radius-m);
+    background: var(--bill-metal-surface);
+    box-shadow: var(--bill-shadow-card);
+  }
+
+  .cardTitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 17px;
+    font-weight: 600;
+
+    .legend {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--adm-color-text-secondary);
+    }
+  }
+
+  // 圖例的小圓點、長條、進度條共用的顏色：支出鉻銀、收入綠
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px 0 10px;
+    border-radius: 50%;
+  }
+  .dot.pay,
+  .bar.pay {
+    background: var(--bill-metal-chrome);
+  }
+  .dot.income,
+  .bar.income {
+    background: var(--bill-color-income);
+  }
+
+  // 每月收支長條圖
+  .chart .bars {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    .barGroup {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    // 固定高度的框，長條高度用百分比，從底部長上來
+    .barWrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 120px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--bill-color-line);
+    }
+    .bar {
+      width: 7px;
+      border-radius: 3px 3px 0 0;
+      transition: height 0.3s;
+    }
+    .label {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--adm-color-text-secondary);
+    }
+  }
+
+  // 支出分類排行
+  .rank {
+    .empty {
+      padding: 8px 0;
+      font-size: 14px;
+      color: var(--adm-color-text-secondary);
+    }
+
+    .rankItem {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bill-color-line);
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+    .icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 36px;
+      height: 36px;
+      margin-right: 12px;
+      border-radius: 50%;
+      background: var(--bill-color-primary-light);
+    }
+    .detail {
+      flex: 1;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      & + .row {
+        margin-top: 6px;
+      }
+    }
+    .name {
+      font-size: 15px;
+    }
+    .money {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--bill-color-expense);
+    }
+    // 進度條：灰色底框 + 鉻銀長條（寬度用百分比）
+    .progress {
+      flex: 1;
+      height: 6px;
+      margin-right: 10px;
+      border-radius: 3px;
+      background: var(--bill-color-primary-light);
+      overflow: hidden;
+    }
+    .progressBar {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--bill-metal-chrome);
+    }
+    .percent {
+      width: 48px;
+      font-size: 13px;
+      text-align: right;
+      color: var(--adm-color-text-secondary);
+    }
+  }
+
+  // 每月明細（排版跟月度帳單的單日卡片一致）
+  .monthItem {
+    .monthTitle {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      .month {
+        font-size: 19px;
+        font-weight: 600;
+      }
+      .count {
+        font-size: 13px;
+        color: var(--adm-color-text-secondary);
+      }
+    }
+
+    .oneLineOverview {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+
+      .pay,
+      .income {
+        flex: 1;
+        .type {
+          margin-right: 4px;
+          font-size: 13px;
+          color: var(--adm-color-text-secondary);
+        }
+        .money {
+          font-size: 17px;
+          font-weight: 600;
+        }
+      }
+      .pay .money {
+        color: var(--bill-color-expense);
+      }
+      .income .money {
+        color: var(--bill-color-income);
+      }
+      .balance {
+        flex: 1;
+        text-align: right;
+        .money {
+          margin-right: 6px;
+          font-size: 24px;
+          font-weight: 700;
+        }
+        .type {
+          font-size: 13px;
+          color: var(--adm-color-text-secondary);
+        }
+      }
+    }
+  }
+}

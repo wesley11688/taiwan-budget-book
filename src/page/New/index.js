@@ -3,16 +3,16 @@
 // 1. 課程從 'react-router-dom' 引入 useNavigate，React Router v7 起合併成 'react-router'（這裡是 v8）
 // 2. 課程資料夾拼成 '@/contants'，這裡用正確的 '@/constants'
 // 3. 文字改成台灣用語，金額符號用 $
-import { Button, DatePicker, Input, NavBar } from 'antd-mobile';
+import { Button, DatePicker, Input, NavBar, Toast } from 'antd-mobile';
 import Icon from '@/components/Icon';
 import './index.scss';
 import classNames from 'classnames';
 import { billListData } from '@/constants';
 import { useNavigate } from 'react-router';
 import { useState } from 'react';
-import dayjs from 'dayjs';
 import { addBillList } from '@/store/module/billstore';
 import { useDispatch } from 'react-redux';
+import dayjs from 'dayjs';
 
 const New = () => {
   const navigate = useNavigate();
@@ -35,14 +35,25 @@ const New = () => {
       // 支出存負數、收入存正數；money 是字串，前面加 - 或 + 會轉成數字
       money: billType === 'pay' ? -money : +money,
       // 跟 data.json 現有資料同格式，例如 2026-10-24 10:36:42
-      date: date,
+      // date 是 Date 物件，直接送出會變成 ISO 格式（2026-12-13T16:00:00.000Z），要先用 dayjs 轉成文字
+      date: dayjs(date).format('YYYY-MM-DD HH:mm:ss'),
       useFor: useFor,
     };
     console.log(data);
+    if (money === '') {
+      Toast.show({ content: '請輸入金額', icon: 'fail' });
+      return;
+    }
+    if (useFor === '') {
+      Toast.show({ content: '請選擇分類', icon: 'fail' });
+      return;
+    }
     dispatch(addBillList(data));
+    navigate('/month');
   };
   const [dateVisible, setDateVisible] = useState(false);
-  const [date, setDate] = useState('');
+  // 記帳日期：預設今天（初始值是空字串的話，沒選日期就存成空字串，dayjs('') 也會顯示 Invalid Date）
+  const [date, setDate] = useState(new Date());
 
   const dateConfirm = (value) => {
     setDate(value);
@@ -81,7 +92,8 @@ const New = () => {
             {/* onClick 綁在整個標籤上：點圖示、文字、留白都能打開（只綁在文字上，可以點的範圍太小） */}
             <div className="date" onClick={() => setDateVisible(true)}>
               <Icon type="calendar" className="icon" />
-              <span className="text">{'今天'}</span>
+              {/* 先用 dayjs(date) 包起來才有 .format；date.format 會報錯，因為 Date 物件沒有 format */}
+              <span className="text">{dayjs(date).format('YYYY-MM-DD')}</span>
             </div>
             {/*
               DatePicker 放在 .date 外面：它雖然用 portal 畫到 body，

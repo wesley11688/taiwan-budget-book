@@ -137,7 +137,7 @@
       "type": "pay",
       "money": -460,
       "date": "2026-11-20 16:45:00",
-      "useFor": "homeGoods",
+      "useFor": "home",
       "id": 20
     },
     {
@@ -333,7 +333,7 @@
       "type": "pay",
       "money": -460,
       "date": "2025-11-20 16:45:00",
-      "useFor": "homeGoods",
+      "useFor": "home",
       "id": 48
     },
     {
@@ -391,6 +391,27 @@
       "date": "2025-12-31 10:00:00",
       "useFor": "bonus",
       "id": 56
+    },
+    {
+      "type": "pay",
+      "money": -1000,
+      "date": "2026-12-16 00:00:00",
+      "useFor": "dessert",
+      "id": 63
+    },
+    {
+      "type": "pay",
+      "money": -1000,
+      "date": "2026-12-17 03:26:03",
+      "useFor": "drinks",
+      "id": 64
+    },
+    {
+      "type": "pay",
+      "money": -2000,
+      "date": "2026-12-17 03:27:15",
+      "useFor": "drinks",
+      "id": 65
     }
   ]
 }
